@@ -1,5 +1,15 @@
 # dsh-tarkov-boot
 
+> DeepSeek Harness 的塔科夫开机画面插件。
+
+## 安装
+
+```sh
+dsh plugin add OWNER/dsh-tarkov-boot
+```
+
+装完**重启 DSH**，下次加载页面时播放。
+
 把 DSH 的启动画面换成《逃离塔科夫》切换 PvP / PvE 时的那一屏：近黑底、正中一枚发光的标志、外圈一层跟着亮度呼吸的青色光晕，左下角一行版本号。
 
 - 无第三方依赖，无外链资源：标志是内联 SVG，字标图随包分发
