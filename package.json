@@ -1,0 +1,45 @@
+{
+  "name": "dsh-tarkov-boot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把 DSH 启动画面换成《逃离塔科夫》切换 PvP/PvE 时的那一屏：近黑底、正中一枚发光的 Battlestate 标志、外圈跟着亮度呼吸的青色光晕，左下角一行版本号。需重启后生效。",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "assets",
+    "icon.svg",
+    "screenshots.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "boot-splash",
+    "startup-animation",
+    "splash-screen",
+    "tarkov",
+    "thunderstorm"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

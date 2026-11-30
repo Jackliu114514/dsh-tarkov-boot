@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="g" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#g)" fill="#4a98a7" transform="translate(44.70 44) scale(1.7056)">
+    <path d="M34.38 1.66L47.21 1.70L47.69 3.65L24.71 58.32L49.08 58.95L43.48 73.83L1.61 73.20L22.60 26.12L26.92 18.33L31.46 6.91Z"/>
+    <path d="M97.12 26.25L81.77 63.32L80.33 63.86L64.67 98.50L51.40 98.50L51.04 96.62L55.46 88.65L55.29 85.13L63.66 67.05L65.52 66.72L73.21 44.06L74.50 44.77L74.56 41.62L49.65 41.15L54.39 29.08L56.01 26.16Z"/>
+  </g>
+</svg>

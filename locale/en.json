@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tarkov boot screen",
+    "description": "Replaces the boot flash with Escape from Tarkov's PvP/PvE switch screen: a near-black frame, one breathing blue mark in the centre, and a version stamp in the lower-left corner. Plays once per page load and can never trap the UI.",
+    "detail": "docs/DETAIL.md"
+  }
+}
