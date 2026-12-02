@@ -648,6 +648,22 @@ function buildScript(cfg) {
 })();`
 }
 
+/**
+ * Ask DSH's transport to vet a request before this plugin answers it.
+ * `connection.requestRejection` applies the Host/Origin checks and browser
+ * authentication; without it any web page open in the browser could fetch these
+ * routes. The lookup is live, and a host without the service still gets files.
+ */
+function rejected(ctx, req) {
+  try {
+    const connection = typeof ctx?.get === 'function' ? ctx.get('connection') : undefined
+    if (!connection || typeof connection.requestRejection !== 'function') return 0
+    return connection.requestRejection({ headers: req.headers ?? {} }) ?? 0
+  } catch {
+    return 0
+  }
+}
+
 function diag(cfg, line) {
   if (!cfg.debugLog) return
   try {
@@ -676,6 +692,13 @@ export function apply(ctx, rawConfig = {}) {
         kind: 'exact',
         path: route,
         handler: (req, res) => {
+          const denial = rejected(ctx, req)
+          if (denial) {
+            diag(cfg, `artwork denied ${route} -> ${denial}`)
+            res.writeHead(denial, { 'cache-control': 'no-store' })
+            res.end()
+            return
+          }
           res.writeHead(200, {
             'content-type': type,
             'content-length': String(data.byteLength),
@@ -697,6 +720,13 @@ export function apply(ctx, rawConfig = {}) {
         kind: 'exact',
         path: PING_PATH,
         handler: (req, res) => {
+          const denial = rejected(ctx, req)
+          if (denial) {
+            diag(cfg, `probe denied -> ${denial}`)
+            res.writeHead(denial, { 'cache-control': 'no-store' })
+            res.end()
+            return
+          }
           try {
             const q = new URL(req.url ?? '/', 'http://dsh.invalid').searchParams.get('d') ?? ''
             diag(cfg, `page ${decodeURIComponent(q)}`)

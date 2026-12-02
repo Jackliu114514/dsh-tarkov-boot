@@ -42,6 +42,7 @@
 
 ## 实现说明
 
+- 图片与探针路由在应答前会调用宿主的 `connection.requestRejection` 做准入校验（Host/Origin 与浏览器凭据），不是裸奔的静态路由；宿主没有该服务时退回正常应答
 - 通过 `webserver/index-inject` 注入三行：样式（html 行承载）、画面（html 行）、脚本（script 行）。样式之所以走 html 行，是因为桌面端是用 `element.textContent` 应用 `style` 行的，里面夹 `<style>` 标签会让整张样式表失效
 - 隐藏与显隐兜底全部交给 CSS，脚本只负责提前、平滑地退场
 - 呼吸只改 `opacity`（标志本体另加 1.5% 缩放），模糊层不动 scale，避免每帧重新栅格化模糊导致的卡顿
