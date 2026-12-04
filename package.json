@@ -1,6 +1,6 @@
 {
   "name": "dsh-tarkov-boot",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "把 DSH 启动画面换成《逃离塔科夫》切换 PvP/PvE 时的那一屏：近黑底、正中一枚发光的 Battlestate 标志、外圈跟着亮度呼吸的青色光晕，左下角一行版本号。需重启后生效。",
@@ -42,5 +42,14 @@
   "engines": {
     "node": ">=18.17.0",
     "dsh": ">=0.2.2-rc.5"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jackliu114514/dsh-tarkov-boot.git"
+  },
+  "homepage": "https://github.com/Jackliu114514/dsh-tarkov-boot#readme",
+  "bugs": {
+    "url": "https://github.com/Jackliu114514/dsh-tarkov-boot/issues"
+  },
+  "author": "jackliu"
 }
